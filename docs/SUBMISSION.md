@@ -1,7 +1,7 @@
 # Devpost submission text
 
-Draft, not yet submitted. Real QNX build and run evidence is included below.
-The submission text is complete; the public demo link is included below.
+Submitted to the QNX Global Hackathon. The public project page is
+<https://devpost.com/software/rtlab>.
 
 ---
 
@@ -173,6 +173,7 @@ Full version, including generating a virtual machine target with
 ## Links
 
 - Public repository: <https://github.com/Drstone0007/qnx-rtlab>
+- Devpost project: <https://devpost.com/software/rtlab>
 - Demo video (YouTube, public, 60 seconds): <https://youtu.be/V2TaLQDGq1U>
 - Codelab: <https://github.com/Drstone0007/qnx-rtlab/blob/main/docs/CODELAB.md>
 - QNX version used: QNX SDP 8.0
