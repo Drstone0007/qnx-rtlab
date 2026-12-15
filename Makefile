@@ -11,7 +11,10 @@
 #
 # Override the target with:  make TARGET=gcc_ntoaarch64le
 
-CC      ?= qcc
+# Plain "=", not "?=": GNU make predefines CC=cc, so "?=" would leave the
+# built-in in place and the build would call cc instead of qcc. A command
+# line override (make CC=...) still wins.
+CC       = qcc
 TARGET  ?= gcc_ntox86_64
 
 WARN     = -Wall -Wextra -Wno-unused-parameter
