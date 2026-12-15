@@ -1,7 +1,7 @@
 # Devpost submission text
 
 Draft, not yet submitted. Real QNX build and run evidence is included below.
-Only the external demo-video link remains before this text is ready to paste.
+The submission text is complete; the public demo link is included below.
 
 ---
 
@@ -154,9 +154,8 @@ tail and refusing to average it away.
 | QNX build files and target selection | `Makefile` (`qcc -Vgcc_ntox86_64`, `gcc_ntoaarch64le`) |
 | Real-time scheduling and mutex protocols | `src/util.c` `rt_set_realtime`, `src/pilab.c` |
 
-Demonstration: the video shows `rtlab` and `pilab` running on QNX 8.0 on a
-generated x86_64 virtual machine, with the CSV files produced on the target and
-the charts built from those files.
+Demonstration: <https://youtu.be/V2TaLQDGq1U> is a public 60-second RTLab
+demo uploaded to YouTube.
 
 ## Build and run instructions (short form)
 
@@ -174,7 +173,7 @@ Full version, including generating a virtual machine target with
 ## Links
 
 - Public repository: <https://github.com/Drstone0007/qnx-rtlab>
-- Demo video (YouTube, public, under 3 minutes): not recorded yet
+- Demo video (YouTube, public, 60 seconds): <https://youtu.be/V2TaLQDGq1U>
 - Codelab: <https://github.com/Drstone0007/qnx-rtlab/blob/main/docs/CODELAB.md>
 - QNX version used: QNX SDP 8.0
 - Target: Oracle VirtualBox x86_64 generated QNX VM
