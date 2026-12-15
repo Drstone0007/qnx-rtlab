@@ -1,0 +1,19 @@
+{
+  "tool": "rtlab",
+  "version": "1.0.0",
+  "mode": "pulse",
+  "title": "QNX timer pulse (kernel wakeup)",
+  "platform": "qnx",
+  "period_ns": 1000000,
+  "iterations": 2000,
+  "warmup": 100,
+  "prio": 63,
+  "hogs": 0,
+  "hog_prio": 10,
+  "work_ns": 0,
+  "cycles_per_sec": 2714043716,
+  "overruns": 1105,
+  "lateness_ns": {"n":2000,"min":1216,"p50":1173776,"p90":24036268,"p99":43607404,"p999":49986524,"max":51648339,"mean":6400728.5,"stddev":10672602.0},
+  "interval_ns": {"n":2000,"min":1829,"p50":29723,"p90":1996891,"p99":11719744,"p999":46760573,"max":51867848,"mean":1011379.1,"stddev":3430306.3},
+  "work_ns_measured": {"n":2000,"min":7,"p50":29,"p90":98,"p99":284,"p999":651,"max":1088,"mean":45.1,"stddev":60.0}
+}
