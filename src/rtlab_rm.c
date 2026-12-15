@@ -181,40 +181,45 @@ static void *control_thread(void *arg)
 
 /* ------------------------------------------------------------- resmgr I/O */
 
-static int rm_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
+static int rm_read(resmgr_context_t *ctp, io_read_t *msg, void *ocb)
 {
+    iofunc_ocb_t *io_ocb = (iofunc_ocb_t *)ocb;
     int status;
-    if ((status = iofunc_read_verify(ctp, msg, ocb, NULL)) != EOK)
+    if ((status = iofunc_read_verify(ctp, msg, io_ocb, NULL)) != EOK)
         return status;
 
     char buf[512];
     int len = render_stats(&g_dev, buf, sizeof buf);
 
-    if (ocb->offset >= (off_t)len) {
+    if (io_ocb->offset >= (off_t)len) {
         MsgReply(ctp->rcvid, 0, NULL, 0);
         return _RESMGR_NOREPLY;
     }
 
-    size_t left = (size_t)len - (size_t)ocb->offset;
+    size_t left = (size_t)len - (size_t)io_ocb->offset;
     size_t nbytes = msg->i.nbytes < left ? msg->i.nbytes : left;
 
-    MsgReply(ctp->rcvid, (int)nbytes, buf + (size_t)ocb->offset, nbytes);
-    ocb->offset += (off_t)nbytes;
+    MsgReply(ctp->rcvid, (int)nbytes, buf + (size_t)io_ocb->offset, nbytes);
+    io_ocb->offset += (off_t)nbytes;
     return _RESMGR_NOREPLY;
 }
 
-static int rm_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_OCB_T *ocb)
+static int rm_write(resmgr_context_t *ctp, io_write_t *msg, void *ocb)
 {
+    iofunc_ocb_t *io_ocb = (iofunc_ocb_t *)ocb;
+    (void)io_ocb;
     int status;
-    if ((status = iofunc_write_verify(ctp, msg, ocb, NULL)) != EOK)
+    if ((status = iofunc_write_verify(ctp, msg, io_ocb, NULL)) != EOK)
         return status;
 
     char buf[128];
     size_t n = msg->i.nbytes;
     if (n >= sizeof buf)
         n = sizeof buf - 1;
-    if (resmgr_msgread(ctp, buf, n, sizeof(msg->i)) == -1)
+    ssize_t got = resmgr_msgread(ctp, buf, n, sizeof(msg->i));
+    if (got == -1)
         return errno;
+    n = (size_t)got;
     buf[n] = '\0';
 
     /* strip a trailing newline */
@@ -314,10 +319,12 @@ int main(int argc, char **argv)
     printf("try: echo start > %s ; cat %s\n", path, path);
 
     for (;;) {
-        ctp = dispatch_block(ctp);
-        if (!ctp)
+        /* dispatch_block returns the context it was given, or NULL on an
+         * error such as an interrupting signal.  dispatch_handler takes only
+         * the context; it already knows which dispatch handle it belongs to. */
+        if (dispatch_block(ctp) == NULL)
             continue;
-        (void)dispatch_handler(dpp, ctp);
+        (void)dispatch_handler(ctp);
     }
 
     return 0;
