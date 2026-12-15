@@ -1,0 +1,44 @@
+name: host build
+
+# The QNX build needs the QNX SDP and a licence, so it cannot run on a public
+# runner. This workflow proves the parts that can be proven anywhere: the
+# sources compile warning free, the benchmark runs, and the report tool turns
+# its output into valid charts.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make -f Makefile.host
+
+      - name: Run the benchmark
+        run: ./build/host/rtlab --mode all --period-us 1000 --iterations 1000 --warmup 100 --quiet --out build/host/results
+
+      - name: Run the priority experiment
+        run: ./build/host/pilab --attempts 8 --out build/host/results
+
+      - name: Build the report
+        run: python3 tools/rtreport.py build/host/results --out build/host/report
+
+      - name: Check the charts are valid XML
+        run: |
+          python3 - <<'EOF'
+          import glob, xml.dom.minidom
+          charts = sorted(glob.glob('build/host/report/*.svg'))
+          assert charts, 'no charts were written'
+          for path in charts:
+              xml.dom.minidom.parse(path)
+              print('valid:', path)
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-report
+          path: build/host/report/

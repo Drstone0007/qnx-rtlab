@@ -1,0 +1,21 @@
+# build output
+build/
+*.o
+*.a
+*.so
+*.d
+
+# measurement output
+results/
+*.csv
+*.json
+!docs/*.json
+
+# editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

@@ -1,0 +1,8 @@
+# Keep the repo text files in LF so the shell scripts run on QNX unchanged.
+* text=auto
+*.sh text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
+Makefile.host text eol=lf

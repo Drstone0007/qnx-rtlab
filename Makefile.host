@@ -1,0 +1,38 @@
+# RTLab - development host build (Linux, macOS, WSL)
+#
+# This exists so contributors can compile and test the logic, the statistics
+# and the reporting tool without a QNX licence.  It is NOT a substitute for
+# the QNX build: the "pulse" mode falls back to a POSIX timer and every CSV
+# it writes is marked platform=devhost so nobody mistakes host numbers for
+# QNX numbers.
+#
+#   make -f Makefile.host && ./build/host/rtlab --mode all --iterations 5000
+#
+# The resource manager (rtlab_rm) is QNX only and is skipped here.
+
+CC      ?= cc
+CFLAGS  ?= -O2 -g
+WARN     = -Wall -Wextra -Wno-unused-parameter
+CSTD     = -std=c11 -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -D_GNU_SOURCE
+BUILD    = build/host
+COMMON   = src/util.c src/stats.c
+
+.PHONY: all clean test
+
+all: $(BUILD)/rtlab $(BUILD)/pilab
+
+$(BUILD):
+	@mkdir -p $(BUILD)
+
+$(BUILD)/rtlab: src/rtlab.c src/loops.c $(COMMON) src/rtlab.h | $(BUILD)
+	$(CC) $(CFLAGS) $(WARN) $(CSTD) -o $@ src/rtlab.c src/loops.c $(COMMON) -lm
+
+$(BUILD)/pilab: src/pilab.c $(COMMON) src/rtlab.h | $(BUILD)
+	$(CC) $(CFLAGS) $(WARN) $(CSTD) -o $@ src/pilab.c $(COMMON) -lm
+
+test: all
+	./$(BUILD)/rtlab --mode all --iterations 2000 --warmup 100 --quiet --out build/host/results
+	./$(BUILD)/pilab --attempts 10 --out build/host/results
+
+clean:
+	rm -rf build/host
