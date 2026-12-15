@@ -28,8 +28,18 @@ has not arrived after about an hour:
 - The QNX Everywhere page links a video walkthrough called "How to get your
   license". It is five minutes and shows exactly where the buttons are.
 - Ask in the hackathon Discussions on Devpost if others are stuck on licence
-  approval, and say what time you requested it. Do not wait silently on a step
-  that decides the submission.
+  approval, and say what time you requested it. The organisers point to the
+  QNX Discord (linked from the hackathon page) as the fastest place for
+  technical help from the QNX team. Do not wait silently on a step that
+  decides the submission.
+
+## Devpost's own warning for the final hour
+
+From the organiser update: *"Late submissions will not be accepted. A saved
+draft is not a submission. Click Submit before the deadline. You can edit your
+submission until the deadline."* So: submit once anything is presentable,
+then keep improving the same submission. Do not sit on a draft polishing the
+video description at 19:55.
 
 ## What the judges must see in the repo
 
@@ -42,6 +52,7 @@ has not arrived after about an hour:
 
 ## Do not ship without checking
 
+- [ ] Devpost shows the project as submitted, not as a saved draft
 - [ ] `report/report.md` starts with `platform: qnx`, not `devhost`
 - [ ] No placeholder brackets left in the Devpost text
 - [ ] Video is public on YouTube and under 3:00 in the player

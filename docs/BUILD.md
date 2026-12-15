@@ -25,7 +25,9 @@ Host covered: **Windows**, with the Linux/macOS differences called out.
 The licence is free for non-commercial use but it is tied to your myQNX
 account, so this part has to be done by you:
 
-1. Create a myQNX account: <https://www.qnx.com/account/createAccount.html>
+1. Create a myQNX account. The "create a myQNX account" link on the QNX
+   Everywhere page below opens the myQNX sign-in page, where the registration
+   form sits behind the account prompt.
 2. Open <https://qnx.software/en/developers/get-started/qnx-everywhere> and
    complete the QNX Everywhere licence form while signed in.
 3. When the licence arrives, open the myQNX License Manager and **deploy the
@@ -94,6 +96,7 @@ mkqnximage --type=qemu --build --run --getip
 cd qnx-rtlab
 set TARGET_IP=192.168.1.77
 scp build\gcc_ntox86_64\rtlab build\gcc_ntox86_64\pilab build\gcc_ntox86_64\rtlab_rm qnxuser@%TARGET_IP%:/data/home/qnxuser/
+scp -r scripts qnxuser@%TARGET_IP%:/data/home/qnxuser/
 ssh qnxuser@%TARGET_IP%
 ```
 
@@ -101,7 +104,10 @@ On the target:
 
 ```sh
 cd /data/home/qnxuser
-chmod +x rtlab pilab rtlab_rm
+chmod +x rtlab pilab rtlab_rm scripts/run_all.sh
+
+# one command for the whole suite (about two minutes), or run the four below by hand
+./scripts/run_all.sh results
 
 # the main experiment: all five strategies, 1 kHz, 20 000 samples each
 ./rtlab --mode all --period-us 1000 --iterations 20000 --out results
