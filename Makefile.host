@@ -17,7 +17,7 @@ CSTD     = -std=c11 -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -D_GNU_SOURCE
 BUILD    = build/host
 COMMON   = src/util.c src/stats.c
 
-.PHONY: all clean test
+.PHONY: all clean test qnx-syntax
 
 all: $(BUILD)/rtlab $(BUILD)/pilab
 
@@ -33,6 +33,11 @@ $(BUILD)/pilab: src/pilab.c $(COMMON) src/rtlab.h | $(BUILD)
 test: all
 	./$(BUILD)/rtlab --mode all --iterations 2000 --warmup 100 --quiet --out build/host/results
 	./$(BUILD)/pilab --attempts 10 --out build/host/results
+
+# Type-check the QNX-only code paths with stub headers. A smoke test for
+# typos and missing declarations, not a QNX build. See tests/qnx_stub/README.md.
+qnx-syntax:
+	sh tests/qnx_syntax_check.sh $(CC)
 
 clean:
 	rm -rf build/host

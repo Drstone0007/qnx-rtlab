@@ -15,7 +15,10 @@ CC      ?= qcc
 TARGET  ?= gcc_ntox86_64
 
 WARN     = -Wall -Wextra -Wno-unused-parameter
-CSTD     = -std=c11 -D_POSIX_C_SOURCE=200809L
+# gnu11 rather than c11: -std=c11 defines __STRICT_ANSI__, which can hide the
+# QNX extensions this project exists to discuss (TimerTimeout, ThreadCtl,
+# SYSPAGE_ENTRY). _QNX_SOURCE asks the QNX headers for all of them explicitly.
+CSTD     = -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_QNX_SOURCE
 OPT     ?= -O2 -g
 QCCFLAGS = -V$(TARGET) $(OPT) $(WARN) $(CSTD)
 LDLIBS   = -lm

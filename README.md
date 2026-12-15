@@ -156,6 +156,8 @@ tools/rtreport.py  CSV to charts and a markdown report (stdlib only)
 docs/BUILD.md    QNX SDP 8.0 and QEMU steps, host toolchain
 docs/METHOD.md   exactly what is measured, and what it does not prove
 docs/CODELAB.md  a 45 minute tutorial that ends with your own jitter chart
+docs/CHECKLIST.md  submission night, in order
+tests/qnx_stub/  documented QNX signatures, to type-check the QNX paths on a host
 Makefile         QNX cross build
 Makefile.host    development build, for contributors without a licence
 ```

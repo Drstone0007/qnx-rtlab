@@ -18,6 +18,9 @@ jobs:
       - name: Build
         run: make -f Makefile.host
 
+      - name: Type-check the QNX code paths against documented signatures
+        run: make -f Makefile.host qnx-syntax
+
       - name: Run the benchmark
         run: ./build/host/rtlab --mode all --period-us 1000 --iterations 1000 --warmup 100 --quiet --out build/host/results
 

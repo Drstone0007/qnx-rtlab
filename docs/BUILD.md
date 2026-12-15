@@ -55,8 +55,9 @@ cd qnx-rtlab
 make
 ```
 
-Binaries land in `build\gcc_ntox86_64\`: `rtlab.exe`, `pilab.exe`,
-`rtlab_rm.exe`. For a Pi 5 (64-bit ARM):
+Binaries land in `build\gcc_ntox86_64\`: `rtlab`, `pilab`, `rtlab_rm` (if your
+SDP build appends `.exe` to target binaries, keep the `.exe` in the `scp`
+commands below). For a Pi 5 (64-bit ARM):
 
 ```bat
 make TARGET=gcc_ntoaarch64le
